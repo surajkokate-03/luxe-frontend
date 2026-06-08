@@ -615,7 +615,7 @@ function ProductPage({ prod:p, go, wish, onWish, onCart }) {
   const [zoom, setZoom] = useState(false);
   useEffect(()=>{setImg(0);setSize(p.sizes[1]||p.sizes[0]);setColor(p.colors[0]);setQty(1);},[p.id]);
   const inW = wish.includes(p.id);
-  const related = PRODUCTS.filter(r=>r.id!==p.id&&r.category===p.category).slice(0,4);
+  const related = FALLBACK_PRODUCTS.filter(r=>r.id!==p.id&&r.category===p.category).slice(0,4);
 
   return (<>
     {/* BREADCRUMB */}
